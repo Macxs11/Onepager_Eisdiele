@@ -1,0 +1,96 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing:border-box;
+}
+/* Überschriften */
+@font-face {
+    font-family: "HeadlineFont"; /* Name, den du später nutzt */
+    src: url("font/Concept bold/Concept Bold") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+/* Fließtexte */
+@font-face {
+    font-family:"TextFont";
+    src: url("fonts/minionPro-Semibold.ttf") format("truetype");
+    font-weight: normal;
+    font-style:normal;
+}
+h2 {
+    font-family: "HeadlineFont";
+}
+th td p li {
+    font-family: "TextFont";
+}
+/*Bild unter der Munü leiste*/
+
+.header-image {
+    width: 100%;
+    margin-top: 0;
+}
+.header-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0;
+}
+body {
+    font-family: HeadlineFont;
+    background-color:#ffffff;
+    color:#000000;
+}
+header{
+    display: flex;
+    justify-content: flex-end; /*bringt Burgermenü ganz nach rechts*/
+    align-items: center;
+    padding:15px;
+    background-color:#ffffff;
+}
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.mobile-menu.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.menu-panel {
+    position: absolute;
+    top: 0;
+    right: -100%;
+    width: 75%;
+    height: 100%;
+    background-color: #ffffff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: right 0.3s ease;
+}
+.menu-panel a {
+    text-decoration: none;
+    color: #000000;
+    font-size: 1.1rem;
+    padding: 10px 0;
+}
+/*wenn Mnü offen ist */
+.mobile-menu.open .menu-panel {
+    right: 0;
+}
+
+#menuBtn {
+    background: none;
+    font-size: 1.8rem;
+    background-color: none;
+    border: none;
+    color: #000000;
+    cursor: pointer;
+  
+}
